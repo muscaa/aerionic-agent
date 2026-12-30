@@ -36,5 +36,5 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 
-/** The image's build, a commit sha (Dockerfile); "dev" when run from the repository. */
+/** The image's release, e.g. 1.2.0 (Dockerfile, from the image workflow); "dev" when run from the repository. */
 export const VERSION = process.env.AGENT_VERSION || "dev";

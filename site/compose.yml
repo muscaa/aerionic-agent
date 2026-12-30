@@ -59,9 +59,9 @@ services:
     restart: unless-stopped
 
   agent:
-    # the image the "image" workflow builds from main: GITHUB_OWNER (lowercase) and AGENT_VERSION (a commit sha, or
-    # latest) in a .env next to this file. From a checkout of the repository instead, `docker compose up -d --build`
-    # builds it from the code here.
+    # the image the "image" workflow builds for each release: GITHUB_OWNER (lowercase) and AGENT_VERSION (a release's
+    # version, e.g. 1.2.0, or latest) in a .env next to this file. From a checkout of the repository instead,
+    # `docker compose up -d --build` builds it from the code here.
     image: ghcr.io/${GITHUB_OWNER:-local}/aerionic-agent:${AGENT_VERSION:-latest}
     build:
       context: ..
