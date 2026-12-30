@@ -23,7 +23,7 @@ is unreachable are delivered once it's back.
 | `src/` | the agent (`index.ts` starts it) |
 | `src/lib/shared/agent.ts` | what the app and the agent say to each other; a copy of the app's file (below) |
 | `site/` | a site server: MediaMTX, Mosquitto, Frigate and the agent, as one compose file |
-| `Dockerfile` | the agent's image, built by `.github/workflows/image.yml` on every push to `main` |
+| `Dockerfile` | the agent's image, built by `.github/workflows/image.yml` for each release (below) |
 
 ## The protocol, shared with the app
 
@@ -49,6 +49,17 @@ npm run lint
 
 By default it expects MediaMTX, Frigate and MQTT on this machine (see `.env.example`); running `site/` here gives it
 all three.
+
+## Releasing
+
+Merge to `main`, then on GitHub: Releases → Draft a new release, a new tag like `v1.2.0`, **Target `main`** (the form
+picks the default branch, `develop`; the workflow refuses a release that isn't on `main`), Publish. The `image`
+workflow builds `aerionic-agent:1.2.0` and moves `latest` to it; a pre-release (`v1.3.0-rc.1`) gets only its own tag.
+A site server runs whichever its `AGENT_VERSION` names (`latest` if unset) after `docker compose pull agent` and
+`docker compose up -d agent`.
+
+If the protocol changed, release the app first: agents only add to it, so an older app may not understand a newer
+agent.
 
 ## A site server
 

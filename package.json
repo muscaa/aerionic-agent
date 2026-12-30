@@ -1,0 +1,29 @@
+{
+    "name": "aerionic-agent",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node24 --outfile=dist/agent.cjs",
+        "start": "npm run build && node --env-file=.env dist/agent.cjs",
+        "lint": "eslint",
+        "typecheck": "tsc --noEmit",
+        "check:protocol": "diff -u ../aerionic/src/lib/shared/agent.ts src/lib/shared/agent.ts && echo 'the protocol matches the app'"
+    },
+    "dependencies": {
+        "eventsource": "^5.1.7",
+        "mqtt": "^5.18.1",
+        "yaml": "^2.9.1",
+        "zod": "^4.5.4"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9",
+        "@types/node": "^24",
+        "esbuild": "^0.28.2",
+        "eslint": "^9",
+        "typescript": "^5",
+        "typescript-eslint": "^8"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
+    }
+}

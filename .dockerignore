@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.env*
+# a site server's own files, not the agent's code
+site
+.vscode
+.claude
+*.tsbuildinfo
